@@ -6,7 +6,7 @@ const DashBoard = () => {
   return (
     <div>
       <header></header>
-      <main className="flex gap-10">
+      <main className="flex">
         <Sidebar />
         <Outlet />
       </main>

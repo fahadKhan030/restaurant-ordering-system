@@ -18,6 +18,9 @@ const OrdersDashboard = () => {
   const [notification, setNotification] = useState("");
   const [error, setError] = useState("");
 
+  // Store the ID of the order that is currently expanded
+  const [expandedOrder, setExpandedOrder] = useState(null);
+
   useEffect(() => {
     let mounted = true;
 
@@ -46,7 +49,11 @@ const OrdersDashboard = () => {
 
       if (error) {
         console.error(error);
-        if (mounted) setError(error.message);
+
+        if (mounted) {
+          setError(error.message);
+        }
+
         return;
       }
 
@@ -78,7 +85,6 @@ const OrdersDashboard = () => {
           table: "customer_detail",
         },
         async (payload) => {
-          // Debug: Check if Supabase sends a new order
           console.log("NEW ORDER RECEIVED:", payload.new);
 
           const newOrder = await fetchSingleOrder(payload.new.id);
@@ -107,15 +113,20 @@ const OrdersDashboard = () => {
 
   console.log("Orders:", orders);
 
-  console.log(orders.order_item);
-
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen flex-1 bg-gray-100 p-6">
       <h1 className="text-3xl font-bold">Orders</h1>
+      <div className="mt-4 flex items-center gap-4">
+        <input
+          type="search"
+          placeholder="Search orders..."
+          className="border border-gray-300 rounded-md py-1 px-4 outline-none"
+        />
+      </div>
 
       {/* New order notification */}
       {notification && (
-        <div className="bg-green-100 text-green-800 p-4 rounded-lg mt-5">
+        <div className="bg-green-100 w-[25  0px] text-green-800 p-4 rounded-lg mt-5">
           🔔 {notification}
         </div>
       )}
@@ -123,83 +134,108 @@ const OrdersDashboard = () => {
       {error && <p className="mt-4 text-red-600">{error}</p>}
 
       {/* All orders */}
-      <div className="grid grid-cols-3  gap-6 mt-6">
-        {orders.map((order) => (
-          <div key={order.id} className="bg-white rounded-xl p-6 shadow-sm">
-            {/* Order heading */}
-            <div className="flex justify-between items-center">
-              <h4 className=" text-xl">{order.name}</h4>
-              <h2 className=" text-md text-gray-600 font-semibold">
-                #{order.id}
-              </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+        {orders.map((order) => {
+          // Check if this particular order is expanded
+          const showAll = expandedOrder === order.id;
 
-              {/* <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
-                {order.status}
-              </span> */}
-            </div>
+          // Show all items if expanded, otherwise show only first 2
+          const visibleItems = showAll
+            ? order.order_items
+            : order.order_items?.slice(0, 2);
 
-            {/* Customer information */}
-            <ul className="mt-5">
-              <li className="text-sm text-gray-600">{order.phone}</li>
-              <li className="text-sm text-gray-600">{order.address}</li>
-            </ul>
+          return (
+            <div
+              key={order.id}
+              className="flex flex-col  bg-white rounded-xl p-3 md:p-4  shadow-sm"
+            >
+              {/* Order heading */}
+              <div className="flex gap-2  items-center">
+                <h2 className="text-md bg-[#4C0611] rounded-xl p-1 w-8 h-auto text-white text-center font-semibold">
+                  {order.id}
+                </h2>
+                <h4 className="text-xl">{order.name}</h4>
+              </div>
 
-            {/* Ordered food items */}
-            <div className="mt-6 border-t pt-5">
-              <h3 className="text-lg font-semibold"></h3>
+              {/* Customer information */}
+              <ul className="mt-3">
+                <li className="text-sm text-gray-600">{order.phone}</li>
 
-              <div className="space-y-4">
-                {order.order_items?.map((item) => {
-                  const menuItem = Array.isArray(item.menu_items)
-                    ? item.menu_items[0]
-                    : item.menu_items;
+                <li className="text-sm text-gray-600">{order.address}</li>
+              </ul>
 
-                  const itemName =
-                    menuItem?.Name ||
-                    menuItem?.name ||
-                    `Menu Item #${item.menu_items_id}`;
+              {/* Ordered food items */}
+              <div className="mt-6 border-t pt-5">
+                <h3 className="text-lg font-semibold"></h3>
 
-                  // const itemImage = menuItem?.image_url || menuItem?.image;
+                <div className="space-y-1">
+                  {visibleItems?.map((item) => {
+                    const menuItem = Array.isArray(item.menu_items)
+                      ? item.menu_items[0]
+                      : item.menu_items;
 
-                  const unitPrice = Number(item.price);
-                  const quantity = Number(item.quantity);
+                    const itemName =
+                      menuItem?.Name ||
+                      menuItem?.name ||
+                      `Menu Item #${item.menu_items_id}`;
 
-                  return (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between"
-                    >
-                      <div className="flex items-center">
-                        <div className="flex items-center gap-2 text-gray-800">
-                          <p className="text-sm ">{quantity} × </p>
-                          <h4 className="text-sm font-semibold">{itemName}</h4>
+                    const unitPrice = Number(item.price);
+                    const quantity = Number(item.quantity);
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between"
+                      >
+                        <div className="flex items-center">
+                          <div className="flex items-center gap-2 text-gray-800">
+                            <p className="text-sm">{quantity} ×</p>
+
+                            <h4 className="text-sm font-semibold">
+                              {itemName}
+                            </h4>
+                          </div>
                         </div>
+
+                        <p className="font-semibold text-sm text-gray-800">
+                          Rs. {(unitPrice * quantity).toLocaleString("en-PK")}
+                        </p>
                       </div>
+                    );
+                  })}
 
-                      <p className="font-semibold text-md">
-                        Rs. {(unitPrice * quantity).toLocaleString("en-PK")}
-                      </p>
-                    </div>
-                  );
-                })}
+                  {/* No items */}
+                  {(!order.order_items || order.order_items.length === 0) && (
+                    <p className="text-gray-500">
+                      No items found for this order.
+                    </p>
+                  )}
 
-                {(!order.order_items || order.order_items.length === 0) && (
-                  <p className="text-gray-500">
-                    No items found for this order.
-                  </p>
-                )}
+                  {/* See More / See Less */}
+                  {order.order_items?.length > 2 && (
+                    <button
+                      onClick={() =>
+                        setExpandedOrder(showAll ? null : order.id)
+                      }
+                      className="text-sm text-blue-600 hover:cursor-pointer"
+                    >
+                      {showAll ? "See less" : "See more..."}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Final order total */}
+              <div className="flex justify-between items-center border-t pt-5 mt-5">
+                <span className="text-md font-semibold">Total Amount</span>
+
+                <span className="text-md font-semi  bold bg-[#4C0611] text-white px-2 py-1   rounded-md">
+                  Rs. {Number(order.total).toLocaleString("en-PK")}
+                </span>
               </div>
             </div>
-
-            {/* Final order total */}
-            <div className="flex justify-between border-t pt-5 mt-5">
-              <span className="text-lg font-semibold">Total Amount</span>
-              <span className="text-xl font-bold text-green-700">
-                Rs. {Number(order.total).toLocaleString("en-PK")}
-              </span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
 
         {orders.length === 0 && !error && (
           <p className="text-gray-500">No orders received yet.</p>
