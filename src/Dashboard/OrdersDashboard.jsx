@@ -147,7 +147,7 @@ const OrdersDashboard = () => {
           return (
             <div
               key={order.id}
-              className="flex flex-col  bg-white rounded-xl p-3 md:p-4  shadow-sm"
+              className="flex flex-col justify-around  bg-white rounded-xl p-3 md:p-4  shadow-sm"
             >
               {/* Order heading */}
               <div className="flex gap-2  items-center">
