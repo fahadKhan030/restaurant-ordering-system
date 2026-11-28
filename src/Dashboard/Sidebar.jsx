@@ -5,7 +5,7 @@ import order from "../assets/order.png";
 
 const Sidebar = () => {
   return (
-    <aside className="w-[150px] pt-4 h-screen bg-[#F4E4E1] ">
+    <aside className=" w-[150px] pt-4 h-screen bg-[#F4E4E1] ">
       <h3 className="text-2xl px-2 font-bold mb-4">Navigation</h3>
       <ul className="flex flex-col gap-4 px-2 pt-5 ">
         <li>

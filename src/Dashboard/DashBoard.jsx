@@ -7,7 +7,9 @@ const DashBoard = () => {
     <div>
       <header></header>
       <main className="flex">
-        <Sidebar />
+        <div className="fixed left-0">
+          <Sidebar />
+        </div>
         <Outlet />
       </main>
     </div>

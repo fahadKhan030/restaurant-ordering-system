@@ -4,27 +4,11 @@ import { useEffect, useState } from "react";
 // import Add from "../../assets/addIcon.png";
 import Category from "../Category/Buttons";
 import { CartContext } from "../../Context/CartContext";
+import { MenuContext } from "../../Context/MenuContext";
 
 const Menu = () => {
   const { Cart, addToCart } = useContext(CartContext);
-
-  const [menuItems, setmenuItems] = useState([]);
-  const [filterItems, setFilterItems] = useState([]);
-  useEffect(() => {
-    const MenuData = async () => {
-      const { data, error } = await supabase.from("menu_items").select("*");
-      if (error) {
-        return;
-      }
-
-      setmenuItems(data);
-      setFilterItems(data);
-    };
-
-    MenuData();
-  }, []);
-
-  // console.log(filterItems);
+  const { menuItems } = useContext(MenuContext);
 
   return (
     <div className="px-4 py-10 bg-[#F9F6F3]">
@@ -38,14 +22,9 @@ const Menu = () => {
         <p className="text-[#777B7A] pb-5 text-[13px]">
           Every bits hits different. Choose Your Category and feast
         </p>
-        <Category
-          menuItems={menuItems}
-          filterItems={filterItems}
-          setFilterItems={setFilterItems}
-        />
       </div>
       <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4">
-        {filterItems.map((items) => {
+        {menuItems.map((items) => {
           return (
             <div
               key={items.id}

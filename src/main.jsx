@@ -9,6 +9,8 @@ import CheckOutForm from "./components/Cart/CheckOutForm.jsx";
 import OrderDashboard from "./Dashboard/OrdersDashboard.jsx";
 import DashboardMenu from "./Dashboard/DashboardMenu.jsx";
 
+import MenuContext from "./Context/MenuContext.jsx";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -35,9 +37,11 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")).render(
-  <CartProvider>
-    <StrictMode>
-      <RouterProvider router={router} />
-    </StrictMode>
-  </CartProvider>,
+  <MenuContext>
+    <CartProvider>
+      <StrictMode>
+        <RouterProvider router={router} />
+      </StrictMode>
+    </CartProvider>
+  </MenuContext>,
 );
