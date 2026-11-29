@@ -16,14 +16,32 @@ export const MenuProvider = ({ children }) => {
 
     if (error) {
       setError(error);
+      console.error("Error fetching menu items:", error);
     } else {
+      console.log("Fetched menu items:", data);
       setMenuItems(data);
+      console.log("Menu items state updated:", menuItems);
     }
     setLoading(false);
   };
 
+  const deleteMenuItem = async (id) => {
+    const { error } = await supabase.from("menu_items").delete().eq("id", id);
+    if (error) {
+      console.error("Error deleting menu item:", error);
+    } else {
+      setMenuItems((prevItems) => prevItems.filter((item) => item.id !== id));
+    }
+  };
+
+  useEffect(() => {
+    fetchMenuItems();
+  }, []);
+
   return (
-    <MenuContext.Provider value={{ menuItems, loading, error, fetchMenuItems }}>
+    <MenuContext.Provider
+      value={{ menuItems, loading, error, fetchMenuItems, deleteMenuItem }}
+    >
       {children}
     </MenuContext.Provider>
   );

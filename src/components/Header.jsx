@@ -1,18 +1,20 @@
+import { useState } from "react";
 import React, { useContext } from "react";
 import carticon from "../assets/carticon.png";
 
-import { useState } from "react";
+import { MenuContext } from "../Context/MenuContext.jsx";
 import { CartContext } from "../Context/CartContext";
 
 const Header = () => {
   const { togglec, Cart } = useContext(CartContext);
+  const { menuItems } = useContext(MenuContext);
 
   return (
     <div className="flex items-center justify-between p-4 bg-[#f3eee8]">
       <div className="flex flex-col gap-2">
         <h1 className="text-xl md:text-3xl font-semibold">Full Menu</h1>
         <p className="text-gray-600 text-[12px]">
-          78 dishes made fresh to order, delivered to your door.
+          {menuItems.length} dishes made fresh to order, delivered to your door.
         </p>
       </div>
 

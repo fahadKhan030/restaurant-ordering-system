@@ -1,18 +1,25 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { MenuContext } from "../Context/MenuContext.jsx";
 import deleteIcon from "../assets/Remove.png";
 import addIcon from "../assets/plus.png";
+import From from "../components/Form.jsx";
 
 const DashboardMenu = () => {
-  const { menuItems } = useContext(MenuContext);
+  const { menuItems, deleteMenuItem } = useContext(MenuContext);
+  const [showForm, setshowForm] = useState(false);
 
   return (
     <div className="bg-[#F9F6F3] w-full">
+      {showForm && <From setshowForm={setshowForm} />}
       <div className="flex justify-between items-center p-5">
         <h1 className="text-2xl md:text-5xl font-bold text-[#4D0610] text-center ">
           Menu
         </h1>
-        <button className="flex gap-2 items-center bg-[#4D0610] px-4 py-2 rounded-full hover:bg-[#FD7C3A] hover:cursor-pointer">
+
+        <button
+          className="flex gap-2 items-center bg-[#4D0610] px-4 py-2 rounded-full hover:bg-[#FD7C3A] hover:cursor-pointer"
+          onClick={() => setshowForm(true)}
+        >
           <img src={addIcon} alt="Add" className="w-3 h-3" />
           <span className="text-white font-semibold">Add</span>
         </button>
@@ -41,8 +48,12 @@ const DashboardMenu = () => {
 
               <div className="flex flex-col gap-2 items-end">
                 <span>{items.price.toFixed(2)}</span>
-                <button>
-                  <img src={deleteIcon} alt="Delete" className="w-5 h-5" />
+                <button onClick={() => deleteMenuItem(items.id)}>
+                  <img
+                    src={deleteIcon}
+                    alt="Delete"
+                    className="w-5 h-5 hover:cursor-pointer"
+                  />
                 </button>
               </div>
             </div>
