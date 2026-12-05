@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
-// Fetch orders with their food items and menu details
 const ORDER_SELECT = `
   *,
   order_items!order_items_order_id_fkey (
     id,
     menu_items_id,
+    item_name,
+    item_image,
     quantity,
-    price,
-    menu_items!order_items_menu_items_id_fkey (*)
+    price
   )
 `;
 
@@ -17,14 +17,12 @@ const OrdersDashboard = () => {
   const [orders, setOrders] = useState([]);
   const [notification, setNotification] = useState("");
   const [error, setError] = useState("");
-
-  // Store the ID of the order that is currently expanded
   const [expandedOrder, setExpandedOrder] = useState(null);
 
   useEffect(() => {
     let mounted = true;
 
-    // Fetch an individual order with its items
+    // Fetch one order
     const fetchSingleOrder = async (orderId) => {
       const { data, error } = await supabase
         .from("customer_detail")
@@ -40,7 +38,7 @@ const OrdersDashboard = () => {
       return data;
     };
 
-    // Fetch all existing orders
+    // Fetch all orders
     const fetchOrders = async () => {
       const { data, error } = await supabase
         .from("customer_detail")
@@ -58,23 +56,11 @@ const OrdersDashboard = () => {
       }
 
       if (mounted) {
-        setOrders((previous) => {
-          const orderMap = new Map(
-            (data || []).map((order) => [order.id, order]),
-          );
-
-          previous.forEach((order) => {
-            orderMap.set(order.id, order);
-          });
-
-          return Array.from(orderMap.values()).sort(
-            (a, b) => new Date(b.created_at) - new Date(a.created_at),
-          );
-        });
+        setOrders(data || []);
       }
     };
 
-    // Listen for new orders
+    // Realtime new orders
     const channel = supabase
       .channel("restaurant-orders")
       .on(
@@ -111,11 +97,10 @@ const OrdersDashboard = () => {
     };
   }, []);
 
-  console.log("Orders:", orders);
-
   return (
     <div className="min-h-screen flex-1 bg-gray-100 p-6">
       <h1 className="text-3xl font-bold">Orders</h1>
+
       <div className="mt-4 flex items-center gap-4">
         <input
           type="search"
@@ -126,7 +111,7 @@ const OrdersDashboard = () => {
 
       {/* New order notification */}
       {notification && (
-        <div className="bg-green-100 w-[25  0px] text-green-800 p-4 rounded-lg mt-5">
+        <div className="bg-green-100 text-green-800 p-4 rounded-lg mt-5">
           🔔 {notification}
         </div>
       )}
@@ -136,10 +121,8 @@ const OrdersDashboard = () => {
       {/* All orders */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
         {orders.map((order) => {
-          // Check if this particular order is expanded
           const showAll = expandedOrder === order.id;
 
-          // Show all items if expanded, otherwise show only first 2
           const visibleItems = showAll
             ? order.order_items
             : order.order_items?.slice(0, 2);
@@ -147,13 +130,14 @@ const OrdersDashboard = () => {
           return (
             <div
               key={order.id}
-              className="flex flex-col justify-around  bg-white rounded-xl p-3 md:p-4  shadow-sm"
+              className="flex flex-col justify-around bg-white rounded-xl p-3 md:p-4 shadow-sm"
             >
               {/* Order heading */}
-              <div className="flex gap-2  items-center">
-                <h2 className="text-md bg-[#4C0611] rounded-xl p-1 w-8 h-auto text-white text-center font-semibold">
+              <div className="flex gap-2 items-center">
+                <h2 className="text-md bg-[#4C0611] rounded-xl p-1 w-8 text-white text-center font-semibold">
                   {order.id}
                 </h2>
+
                 <h4 className="text-xl">{order.name}</h4>
               </div>
 
@@ -166,18 +150,12 @@ const OrdersDashboard = () => {
 
               {/* Ordered food items */}
               <div className="mt-6 border-t pt-5">
-                <h3 className="text-lg font-semibold"></h3>
+                <h3 className="text-lg font-semibold">Ordered Items</h3>
 
-                <div className="space-y-1">
+                <div className="space-y-3 mt-3">
                   {visibleItems?.map((item) => {
-                    const menuItem = Array.isArray(item.menu_items)
-                      ? item.menu_items[0]
-                      : item.menu_items;
-
                     const itemName =
-                      menuItem?.Name ||
-                      menuItem?.name ||
-                      `Menu Item #${item.menu_items_id}`;
+                      item.item_name || `Menu Item #${item.menu_items_id}`;
 
                     const unitPrice = Number(item.price);
                     const quantity = Number(item.quantity);
@@ -185,10 +163,18 @@ const OrdersDashboard = () => {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between"
+                        className="flex items-center justify-between gap-2"
                       >
-                        <div className="flex items-center">
-                          <div className="flex items-center gap-2 text-gray-800">
+                        <div className="flex items-center gap-2">
+                          {item.item_image && (
+                            <img
+                              src={item.item_image}
+                              alt={itemName}
+                              className="w-12 h-12 object-cover rounded-md"
+                            />
+                          )}
+
+                          <div>
                             <p className="text-sm">{quantity} ×</p>
 
                             <h4 className="text-sm font-semibold">
@@ -225,11 +211,11 @@ const OrdersDashboard = () => {
                 </div>
               </div>
 
-              {/* Final order total */}
+              {/* Order total */}
               <div className="flex justify-between items-center border-t pt-5 mt-5">
                 <span className="text-md font-semibold">Total Amount</span>
 
-                <span className="text-md font-semi  bold bg-[#4C0611] text-white px-2 py-1   rounded-md">
+                <span className="text-md font-semibold bg-[#4C0611] text-white px-2 py-1 rounded-md">
                   Rs. {Number(order.total).toLocaleString("en-PK")}
                 </span>
               </div>

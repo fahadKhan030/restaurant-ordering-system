@@ -23,50 +23,45 @@ const Menu = () => {
           Every bits hits different. Choose Your Category and feast
         </p>
       </div>
+
       <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4">
         {menuItems.map((items) => {
           return (
             <div
               key={items.id}
-              className="border border-gray-400 bg-white p-2 rounded-2xl"
+              className="flex flex-col h-full border border-gray-400 bg-white p-2 rounded-2xl"
             >
-              <img
-                src={items.image_url}
-                alt={items.name}
-                className="w-full  object-contain rounded-2xl"
-              />
-              {/* Name,Description and Price*/}
-              <div className="flex justify-between">
-                <div>
-                  <h4 className="text-xl font-semibold">{items.Name}</h4>
-                  <span className="text-gray-500 text-[13px]">
-                    {items.description}
-                  </span>
+              {/* Image container */}
+              <div className="w-full h-40 md:h-48 flex items-center justify-center">
+                <img
+                  src={items.image_url}
+                  alt={items.Name}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              {/* Name, Description and Price */}
+              <div className="flex justify-between gap-2 mt-3">
+                <div className="min-w-0">
+                  <h4 className="text-md font-semibold">{items.Name}</h4>
                 </div>
-                <span className="text-md text-[#4D0610] font-semibold">
+
+                <span className="text-md text-[#4D0610] font-semibold shrink-0">
                   ${items.price.toFixed(2)}
                 </span>
               </div>
-              {/* buttons for medium and large prices */}
-              {/* <div className="flex gap-2 mt-2">
-                {buttons.map((button) => (
-                  <button
-                    key={button.id}
-                    className="bg-[#4D0610] p-1 rounded-md hover:cursor-pointer text-[8px] text-white w-full mt-2"
-                  >
-                    {button.name}
-                  </button>
-                ))}
-              </div> */}
-              {/* add to cart  */}
-              <div className="flex justify-between mt-3 text-center">
-                <button
-                  onClick={() => addToCart(items)}
-                  className=" bg-[#4D0610] p-1 rounded-full hover:cursor-pointer text-md text-white w-full"
-                >
-                  Add to cart
-                </button>
-              </div>
+
+              <span className="text-gray-500 my-2 text-[13px]">
+                {items.description}
+              </span>
+
+              {/* Add to Cart */}
+              <button
+                onClick={() => addToCart(items)}
+                className="bg-[#4D0610] p-2 rounded-full mt-2 text-md text-white w-full mt-auto mt-3"
+              >
+                Add to cart
+              </button>
             </div>
           );
         })}
