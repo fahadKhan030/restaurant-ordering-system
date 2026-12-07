@@ -7,7 +7,7 @@ import { CartContext } from "../Context/CartContext";
 
 const Header = () => {
   const { togglec, Cart } = useContext(CartContext);
-  const { menuItems } = useContext(MenuContext);
+  const { menuItems, handleSearch, searchQuery } = useContext(MenuContext);
 
   return (
     <div className="flex items-center justify-between p-4 bg-[#f3eee8]">
@@ -19,13 +19,15 @@ const Header = () => {
       </div>
 
       <div className="relative hidden md:block">
-        <button className="absolute right-1.5 top-1.5 bg-buttons rounded-full text-[16px] px-3 py-0.5">
+        <button className="absolute right-1.5 top-1.5 bg-buttons text-white hover:cursor-pointer rounded-full text-[16px] px-3 py-0.5">
           Search
         </button>
         <input
           type="search"
-          placeholder="Search dishes..."
-          className="border border-gray-300 rounded-full py-2 px-3 bg-white focus:outline-none focus:ring-2 w-[250px] focus:ring-blue-500"
+          placeholder="Search your craving.."
+          value={searchQuery}
+          onChange={(e) => handleSearch(e.target.value)}
+          className="border border-gray-300 rounded-full py-2 px-3 bg-white focus:outline-none focus:ring-2 w-[270px] focus:ring-blue-500"
         />
       </div>
       <button

@@ -1,18 +1,6 @@
 import React from "react";
 
-const Buttons = ({ menuItems, filterItems, setFilterItems }) => {
-  const handleFilter = (category) => {
-    if (category === "all") {
-      setFilterItems(menuItems);
-      return;
-    }
-    const filteredItems = filterItems.filter(
-      (items) => items.category === category,
-    );
-    console.log(category);
-    setFilterItems(filteredItems);
-  };
-
+const Buttons = () => {
   const buttons = [
     {
       id: 1,

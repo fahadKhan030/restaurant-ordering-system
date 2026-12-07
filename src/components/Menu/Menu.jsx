@@ -16,7 +16,7 @@ const Menu = () => {
         <span className="text-[#FD7C3A] border-1 px-2 py-1 rounded-2xl border-[#FD7C3A] text-[13px] font-semibold">
           Menu
         </span>
-        <h1 className="text-xl md:text-5xl lg:text-6xl font-bold text-[#4D0610]">
+        <h1 className="text-xl md:text-5xl lg:text-6xl font-bold text-[#4D0610] py-2">
           PICK YOU CRAVING{" "}
         </h1>
         <p className="text-[#777B7A] pb-5 text-[13px]">
@@ -24,7 +24,9 @@ const Menu = () => {
         </p>
       </div>
 
-      <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4">
+      <Category />
+
+      <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4 py-7">
         {menuItems.map((items) => {
           return (
             <div
@@ -47,7 +49,7 @@ const Menu = () => {
                 </div>
 
                 <span className="text-md text-[#4D0610] font-semibold shrink-0">
-                  ${items.price.toFixed(2)}
+                  Rs.{items.price}
                 </span>
               </div>
 
