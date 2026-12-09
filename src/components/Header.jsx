@@ -7,7 +7,8 @@ import { CartContext } from "../Context/CartContext";
 
 const Header = () => {
   const { togglec, Cart } = useContext(CartContext);
-  const { menuItems, handleSearch, searchQuery } = useContext(MenuContext);
+  const { menuItems, HandleFilters, searchQuery, category } =
+    useContext(MenuContext);
 
   return (
     <div className="flex items-center justify-between p-4 bg-[#f3eee8]">
@@ -26,7 +27,7 @@ const Header = () => {
           type="search"
           placeholder="Search your craving.."
           value={searchQuery}
-          onChange={(e) => handleSearch(e.target.value)}
+          onChange={(e) => HandleFilters(e.target.value, category)}
           className="border border-gray-300 rounded-full py-2 px-3 bg-white focus:outline-none focus:ring-2 w-[270px] focus:ring-blue-500"
         />
       </div>

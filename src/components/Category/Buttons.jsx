@@ -1,6 +1,10 @@
 import React from "react";
+import { useContext } from "react";
+import { MenuContext } from "../../Context/MenuContext";
 
 const Buttons = () => {
+  const { HandleFilters, category, searchQuery } = useContext(MenuContext);
+
   const buttons = [
     {
       id: 1,
@@ -8,7 +12,7 @@ const Buttons = () => {
     },
     {
       id: 2,
-      Category: "burger",
+      Category: "Burger",
     },
     {
       id: 3,
@@ -16,15 +20,15 @@ const Buttons = () => {
     },
     {
       id: 4,
-      Category: "Salads",
+      Category: "Shawarma",
     },
     {
       id: 5,
-      Category: "Drinks",
+      Category: "Cold Drink",
     },
     {
       id: 6,
-      Category: "Chickens",
+      Category: "Chicken",
     },
   ];
 
@@ -33,8 +37,8 @@ const Buttons = () => {
       {buttons.map((button) => (
         <button
           key={button.id}
+          onClick={() => HandleFilters(searchQuery, button.Category)}
           className="bg-[#F0E7C7] text-black text-sm py-1.5 px-4 rounded-full hover:cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
-          onClick={() => handleFilter(button.Category)}
         >
           {button.Category}
         </button>

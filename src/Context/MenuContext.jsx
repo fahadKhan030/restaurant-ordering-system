@@ -28,7 +28,7 @@ export const MenuProvider = ({ children }) => {
     }
     setLoading(false);
   };
-
+  // delete menu item from Supabase and update state
   const deleteMenuItem = async (id) => {
     const { error } = await supabase.from("menu_items").delete().eq("id", id);
 
@@ -42,24 +42,30 @@ export const MenuProvider = ({ children }) => {
       setMenuItems((prevItems) => prevItems.filter((item) => item.id !== id));
     }
   };
+
   // filtered menu items based on search query
-  const handleSearch = (query) => {
+  const HandleFilters = (query, selectedCategory = category) => {
     setSearchQuery(query);
-    if (query.trim() === "") {
-      setMenuItems(allMenuItems);
+    setCategory(selectedCategory);
 
-      return; // Reset to all items if search query is empty
-    }
-    const filteredItems = allMenuItems.filter(
-      (Items) =>
-        Items.Name.toLowerCase().includes(query.toLowerCase()) ||
-        Items.description.toLowerCase().includes(query.toLowerCase()),
-    );
-    setMenuItems(filteredItems);
-    console.log("Filtered menu items:", filteredItems);
+    const searchedFilter = allMenuItems.filter((item) => {
+      const marthchSerchQuery =
+        item.Name.toLowerCase().includes(query.toLowerCase()) ||
+        item.description.toLowerCase().includes(query.toLowerCase());
+
+      const ButtonCategory = selectedCategory.trim().toLowerCase();
+      const itemCategory = item.category.trim().toLowerCase();
+
+      console.log("ButtonCategory:", ButtonCategory);
+      console.log("itemCategory:", itemCategory);
+
+      const matchCategory =
+        ButtonCategory === "all" || itemCategory === ButtonCategory.trim();
+
+      return marthchSerchQuery && matchCategory;
+    });
+    setMenuItems(searchedFilter);
   };
-
-  const categoryFilter = () => {};
 
   useEffect(() => {
     fetchMenuItems();
@@ -74,8 +80,10 @@ export const MenuProvider = ({ children }) => {
         fetchMenuItems,
         deleteMenuItem,
         setSearchQuery,
-        handleSearch,
         searchQuery,
+        category,
+        setCategory,
+        HandleFilters,
       }}
     >
       {children}
