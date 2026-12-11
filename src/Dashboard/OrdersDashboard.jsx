@@ -119,7 +119,7 @@ const OrdersDashboard = () => {
       {error && <p className="mt-4 text-red-600">{error}</p>}
 
       {/* All orders */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 mt-6">
         {orders.map((order) => {
           const showAll = expandedOrder === order.id;
 
@@ -149,10 +149,10 @@ const OrdersDashboard = () => {
               </ul>
 
               {/* Ordered food items */}
-              <div className="mt-6 border-t pt-5">
+              <div className="pt-3 border-t   ">
                 <h3 className="text-lg font-semibold">Ordered Items</h3>
 
-                <div className="space-y-3 mt-3">
+                <div className=" mt-1">
                   {visibleItems?.map((item) => {
                     const itemName =
                       item.item_name || `Menu Item #${item.menu_items_id}`;
@@ -163,7 +163,7 @@ const OrdersDashboard = () => {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-2"
+                        className="flex items-center justify-between gap-2s"
                       >
                         <div className="flex items-center gap-2">
                           {item.item_image && (
@@ -174,8 +174,8 @@ const OrdersDashboard = () => {
                             />
                           )}
 
-                          <div>
-                            <p className="text-sm">{quantity} ×</p>
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm">{quantity}×</p>
 
                             <h4 className="text-sm font-semibold">
                               {itemName}

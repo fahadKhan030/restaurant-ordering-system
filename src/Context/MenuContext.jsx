@@ -53,7 +53,7 @@ export const MenuProvider = ({ children }) => {
         item.Name.toLowerCase().includes(query.toLowerCase()) ||
         item.description.toLowerCase().includes(query.toLowerCase());
 
-      const ButtonCategory = selectedCategory.trim().toLowerCase();
+      const ButtonCategory = selectedCategory.trim().t  oLowerCase();
       const itemCategory = item.category.trim().toLowerCase();
 
       console.log("ButtonCategory:", ButtonCategory);

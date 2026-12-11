@@ -24,7 +24,7 @@ const Cart = () => {
 
   return (
     <div
-      className={`fixed flex flex-col items-center justify-between overflow-y-auto  top-22 p-2 bg-white duration-150 rounded-xl h-[80vh]  w-[350px] ${
+      className={`fixed flex flex-col items-center justify-between overflow-y-auto  top-22 p-2 bg-white duration-150 rounded-xl h-[80vh]  w-[300px] ${
         togglecart ? "right-1" : "-right-100"
       }`}
     >
@@ -53,18 +53,18 @@ const Cart = () => {
                 className="flex border-dotted border-b-1 w-full mt-5 "
               >
                 <div>
-                  <img src={item.image_url} alt={item.Name} className="h-30" />
+                  <img src={item.image_url} alt={item.Name} className="h-20" />
                 </div>
 
-                <div>
+                <div className=" flex-1 px-2">
                   <div>
-                    <h5 className="text-xl font-semibold">{item.Name}</h5>
+                    <h5 className=" font-semibold">{item.Name}</h5>
                     <p className="text-[13px] text-gray-600">
                       {item.description}
                     </p>
                   </div>
 
-                  <h5 className="font-semibold">
+                  <h5 className="font-semibold text-[14px] *:text-[#4D0610]">
                     {item.price * item.quantity}
                   </h5>
 
@@ -72,7 +72,9 @@ const Cart = () => {
                     <div className="flex gap-2">
                       <button
                         onClick={() => decreaseQuantity(item.id)}
-                        className="bg-[#4D0610] hover:cursor-pointer px-2 rounded-2xl text-white"
+                        className="rounded-full hover:cursor-pointer text-black text-xl 
+            p-0 leading-none 
+             text-center"
                       >
                         -
                       </button>
@@ -81,7 +83,9 @@ const Cart = () => {
 
                       <button
                         onClick={() => IncreaseQuantity(item.id)}
-                        className="bg-[#4D0610] px-2 rounded-2xl hover:cursor-pointer text-white"
+                        className="rounded-full hover:cursor-pointer  text-black text-xl 
+            p-0 leading-none 
+             text-center"
                       >
                         +
                       </button>
@@ -101,17 +105,17 @@ const Cart = () => {
       </div>
       <div className="flex flex-col justify-between w-full">
         <div className=" px-4 ">
-          <h2 className="flex items-center justify-between w-full font-semibold text-xl">
+          <h2 className="flex items-center justify-between w-full font-semibold">
             <p>Sub Total</p>
-            <span>${calculateTotalPrice()}</span>
+            <span>Rs {calculateTotalPrice()}</span>
           </h2>
           <span className="flex items-center justify-between w-full border-b-1 border-dotted py-2">
             <p>delivery fee</p>
-            <span>10</span>
+            <span>Rs10</span>
           </span>
-          <h2 className="flex items-center justify-between w-full font-bold text-xl">
+          <h2 className="flex items-center justify-between w-full font-semibold ">
             <p>Total</p>
-            <span>${calculateTotalPrice() + 10}</span>
+            <span>Rs: {calculateTotalPrice() + 10}</span>
           </h2>
         </div>
 
@@ -119,7 +123,7 @@ const Cart = () => {
         <NavLink
           to="/Checkout"
           // onClick={togglfrom}
-          className="w-full text-center bg-buttons p-2 rounded-full mt-3 font-semibold hover:cursor-pointer"
+          className="w-full text-center text-white bg-buttons p-2 rounded-full mt-3 font-semibold hover:cursor-pointer"
         >
           Proceed to Checkout →
         </NavLink>

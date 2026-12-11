@@ -3,6 +3,7 @@ import { MenuContext } from "../Context/MenuContext.jsx";
 import deleteIcon from "../assets/Remove.png";
 import addIcon from "../assets/plus.png";
 import From from "../components/Form.jsx";
+import Menutogggle from "../components/Menutoggle/Menutogggle.jsx";
 
 const DashboardMenu = () => {
   const { menuItems, deleteMenuItem } = useContext(MenuContext);
@@ -12,9 +13,12 @@ const DashboardMenu = () => {
     <div className="bg-[#F9F6F3] w-full">
       {showForm && <From setshowForm={setshowForm} />}
       <div className="flex justify-between items-center p-5">
-        <h1 className="text-2xl md:text-5xl font-bold text-[#4D0610] text-center ">
-          Menu
-        </h1>
+        <div className="flex items-center gap-2">
+          <Menutogggle />
+          <h1 className="text-2xl md:text-5xl font-bold text-[#4D0610] text-center ">
+            Menu
+          </h1>
+        </div>
 
         <button
           className="flex gap-2 items-center bg-[#4D0610] px-4 py-2 rounded-full hover:bg-[#FD7C3A] hover:cursor-pointer"
@@ -25,7 +29,7 @@ const DashboardMenu = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 w-full lg:grid-rows-12 gap-5 px-4 py-10 bg-[#F9F6F3]">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 w-full lg:grid-rows-12 gap-5 px-4 py-10 bg-[#F9F6F3]">
         {menuItems.map((items) => {
           return (
             <div

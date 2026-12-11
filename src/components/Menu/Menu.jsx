@@ -26,7 +26,7 @@ const Menu = () => {
 
       <Category />
 
-      <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4 py-7">
+      <article className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-2 md:gap-4 py-7">
         {menuItems.map((items) => {
           return (
             <div
