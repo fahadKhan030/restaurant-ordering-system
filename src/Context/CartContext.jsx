@@ -5,10 +5,7 @@ export const CartProvider = ({ children }) => {
   const [Cart, setCart] = useState([]);
   const [togglecart, settogglecart] = useState(false);
 
-  useEffect(() => {
-    console.log("Cart:", Cart);
-  }, [Cart]);
-
+  // add To card
   const addToCart = (item) => {
     const existingItem = Cart.find((cartItem) => cartItem.id === item.id);
 
@@ -33,11 +30,11 @@ export const CartProvider = ({ children }) => {
       ]);
     }
   };
-
+  // remove From cart
   const removeItem = (item) => {
     setCart(Cart.filter((cartitem) => cartitem.id !== item.id));
   };
-
+  // Increase Quantity
   const IncreaseQuantity = (id) => {
     setCart((prevCart) =>
       prevCart.map((item) =>
@@ -45,6 +42,7 @@ export const CartProvider = ({ children }) => {
       ),
     );
   };
+  // decrease Quantity
   const decreaseQuantity = (id) => {
     setCart((prevCart) =>
       prevCart.map((item) =>
@@ -54,11 +52,11 @@ export const CartProvider = ({ children }) => {
       ),
     );
   };
-
+  // calcuateTotalPrice
   const calculateTotalPrice = () => {
     return Cart.reduce((total, item) => total + item.price * item.quantity, 0);
   };
-
+  // Toggele cart
   const togglec = () => {
     settogglecart((prev) => !prev);
     console.log(togglecart);

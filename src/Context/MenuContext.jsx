@@ -10,6 +10,7 @@ export const MenuProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [toggleMenu, settoggleMenu] = useState(false);
 
   // Fetch menu items from Supabase
   const fetchMenuItems = async () => {
@@ -42,7 +43,6 @@ export const MenuProvider = ({ children }) => {
       setMenuItems((prevItems) => prevItems.filter((item) => item.id !== id));
     }
   };
-
   // filtered menu items based on search query
   const HandleFilters = (query, selectedCategory = category) => {
     setSearchQuery(query);
@@ -53,7 +53,7 @@ export const MenuProvider = ({ children }) => {
         item.Name.toLowerCase().includes(query.toLowerCase()) ||
         item.description.toLowerCase().includes(query.toLowerCase());
 
-      const ButtonCategory = selectedCategory.trim().t  oLowerCase();
+      const ButtonCategory = selectedCategory.trim().toLowerCase();
       const itemCategory = item.category.trim().toLowerCase();
 
       console.log("ButtonCategory:", ButtonCategory);
@@ -65,6 +65,11 @@ export const MenuProvider = ({ children }) => {
       return marthchSerchQuery && matchCategory;
     });
     setMenuItems(searchedFilter);
+  };
+  //toggle dashboard navigation Bar
+  const toggleMenuHandler = () => {
+    settoggleMenu((prev) => !prev);
+    console.log("toggleMenu state:", toggleMenu);
   };
 
   useEffect(() => {
@@ -84,6 +89,8 @@ export const MenuProvider = ({ children }) => {
         category,
         setCategory,
         HandleFilters,
+        toggleMenu,
+        toggleMenuHandler,
       }}
     >
       {children}

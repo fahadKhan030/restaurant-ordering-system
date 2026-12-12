@@ -1,5 +1,4 @@
-import { useState } from "react";
-import React, { useContext } from "react";
+import { useContext } from "react";
 import carticon from "../assets/carticon.png";
 
 import { MenuContext } from "../Context/MenuContext.jsx";
@@ -28,7 +27,7 @@ const Header = () => {
           placeholder="Search your craving.."
           value={searchQuery}
           onChange={(e) => HandleFilters(e.target.value, category)}
-          className="border border-gray-300 rounded-full py-2 px-3 bg-white focus:outline-none focus:ring-2 w-[270px] focus:ring-blue-500"
+          className="border border-gray-300 rounded-full py-2 px-3 bg-white focus:outline-none focus:ring-2 w-67.5   focus:ring-blue-500"
         />
       </div>
       <button

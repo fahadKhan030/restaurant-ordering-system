@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import { supabase } from "../lib/Supabase";
+import cross from "../assets/cross.png";
 
 const Form = ({ setshowForm }) => {
   const [isloading, setIsloading] = useState(false);
@@ -87,13 +88,15 @@ const Form = ({ setshowForm }) => {
   return (
     <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blur-2xl  w-screen h-screen flex flex-col gap-2 p-4 bg-[#f3eee8] text-center">
       <div className="flex flex-col gap-2 items-center justify-center mx-auto">
-        <button
-          className=" bg-red-500 text-white  px-2 rounded-full hover:bg-red-600 hover:cursor-pointer"
-          onClick={() => setshowForm(false)}
-        >
-          close
-        </button>
-        <h5 className="text-lg font-semibold text-red-600">Add New Item</h5>
+        <div className="flex items-center  justify-between w-full">
+          <h5 className="text-lg font-semisbold text-red-600">Add New Item</h5>
+          <button
+            className=" text-white hover:cursor-pointer"
+            onClick={() => setshowForm(false)}
+          >
+            <img src={cross} alt="" className="h-3" />
+          </button>
+        </div>
         <form
           onSubmit={formSubmitHandler}
           action=""

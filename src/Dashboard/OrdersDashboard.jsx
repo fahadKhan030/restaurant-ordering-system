@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import Menutogggle from "../../src//components/Menutoggle/Menutogggle";
 
 const ORDER_SELECT = `
   *,
@@ -99,7 +100,10 @@ const OrdersDashboard = () => {
 
   return (
     <div className="min-h-screen flex-1 bg-gray-100 p-6">
-      <h1 className="text-3xl font-bold">Orders</h1>
+      <div className="flex items-center gap-2">
+        <Menutogggle />
+        <h1 className="text-3xl font-bold">Orders</h1>
+      </div>
 
       <div className="mt-4 flex items-center gap-4">
         <input

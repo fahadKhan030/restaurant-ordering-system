@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { MenuContext } from "../../Context/MenuContext";
 
 const Buttons = () => {
-  const { HandleFilters, category, searchQuery } = useContext(MenuContext);
+  const { HandleFilters, searchQuery } = useContext(MenuContext);
 
   const buttons = [
     {

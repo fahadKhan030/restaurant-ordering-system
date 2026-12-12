@@ -5,7 +5,6 @@ import Sidebar from "./Sidebar.jsx";
 const DashBoard = () => {
   return (
     <div>
-      <header></header>
       <main className="flex">
         <div className="">
           <Sidebar />

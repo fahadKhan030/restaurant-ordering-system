@@ -1,19 +1,16 @@
-import React, { useContext } from "react";
-import { supabase } from "../../lib/Supabase";
-import { useEffect, useState } from "react";
-// import Add from "../../assets/addIcon.png";
+import { useContext } from "react";
 import Category from "../Category/Buttons";
 import { CartContext } from "../../Context/CartContext";
 import { MenuContext } from "../../Context/MenuContext";
 
 const Menu = () => {
-  const { Cart, addToCart } = useContext(CartContext);
+  const { addToCart } = useContext(CartContext);
   const { menuItems } = useContext(MenuContext);
 
   return (
     <div className="px-4 py-10 bg-[#F9F6F3]">
       <div className="flex flex-col items-center py-10  justify-around mx-auto ">
-        <span className="text-[#FD7C3A] border-1 px-2 py-1 rounded-2xl border-[#FD7C3A] text-[13px] font-semibold">
+        <span className="text-[#FD7C3A] border px-2 py-1 rounded-2xl border-[#FD7C3A] text-[13px] font-semibold">
           Menu
         </span>
         <h1 className="text-xl md:text-5xl lg:text-6xl font-bold text-[#4D0610] py-2">
